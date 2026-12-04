@@ -1,15 +1,12 @@
 // scripts/update-readme.js
-// Fetches every public, non-fork repo, groups by primary language,
-// and writes it into README.md between the marker comments.
-
 const fs = require("fs");
 
-const USERNAME = "tech-anupam"; // GitHub account this profile README lives on
-const TOKEN = process.env.GITHUB_TOKEN;
+const USERNAME = "tech-anupam";
+const TOKEN = process.env.PROFILE_READ_TOKEN;
 const README_PATH = "README.md";
 
 const headers = {
-  Authorization: `token ${TOKEN}`,
+  Authorization: `Bearer ${TOKEN}`,
   Accept: "application/vnd.github+json",
   "User-Agent": USERNAME,
 };
@@ -31,61 +28,225 @@ async function getAllRepos() {
     if (batch.length < 100) break;
     page++;
   }
-  return all.filter((r) => !r.fork);
+  return all.filter((repo) => !repo.fork && repo.name !== USERNAME);
 }
 
 function groupByLanguage(repos) {
-  const groups = {};
+  const groups = new Map();
   for (const repo of repos) {
-    const lang = repo.language || "Other";
-    if (!groups[lang]) groups[lang] = [];
-    groups[lang].push(repo);
+    const language = repo.language || "Other";
+    if (!groups.has(language)) {
+      groups.set(language, { publicRepos: [], privateCount: 0 });
+    }
+    const group = groups.get(language);
+    if (repo.private) {
+      group.privateCount++;
+    } else {
+      group.publicRepos.push(repo);
+    }
   }
-  // Sort languages by repo count, descending
-  return Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+  return [...groups]
+    .map(([language, group]) => ({
+      language,
+      publicRepos: group.publicRepos.sort(
+        (a, b) =>
+          b.stargazers_count - a.stargazers_count ||
+          a.name.localeCompare(b.name)
+      ),
+      privateCount: group.privateCount,
+    }))
+    .sort(
+      (a, b) =>
+        b.publicRepos.length +
+        b.privateCount -
+        (a.publicRepos.length + a.privateCount) ||
+        a.language.localeCompare(b.language)
+    );
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}
+
+function escapeMarkdown(value) {
+  return value.replace(/([\\`*_{}\[\]()#+.!|>])/g, "\\$1");
 }
 
 function buildSection(repos) {
   const grouped = groupByLanguage(repos);
-  const lines = [`**${repos.length} repositories**`, ""];
+  const publicRepos = repos.filter((repo) => !repo.private);
+  const privateCount = repos.length - publicRepos.length;
+  const totalStars = publicRepos.reduce(
+    (total, repo) => total + repo.stargazers_count,
+    0
+  );
+  const lines = [
+    `**${publicRepos.length} public · ${privateCount} private · ${repos.length} total projects · ${totalStars} public stars**`,
+    "",
+  ];
 
-  for (const [lang, repoList] of grouped) {
-    lines.push(`<details>`);
-    lines.push(`<summary><b>${lang}</b> (${repoList.length})</summary>`);
+  for (const { language, publicRepos: languageRepos, privateCount: privateInLanguage } of grouped) {
+    lines.push("<details>");
+    lines.push(
+      `<summary><strong>${escapeHtml(language)}</strong> (${languageRepos.length} public · ${privateInLanguage} private)</summary>`
+    );
     lines.push("");
-    for (const repo of repoList) {
-      const stars = repo.stargazers_count > 0 ? ` — ★ ${repo.stargazers_count}` : "";
-      const desc = repo.description ? ` — ${repo.description}` : "";
-      lines.push(`- [${repo.name}](${repo.html_url})${desc}${stars}`);
+    if (privateInLanguage > 0) {
+      lines.push("_Private repository names are not shown._");
+      lines.push("");
+    }
+    for (const repo of languageRepos) {
+      const description = repo.description
+        ? ` — ${escapeMarkdown(repo.description.replace(/\s+/g, " ").trim())}`
+        : "";
+      const stars =
+        repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : "";
+      lines.push(`- [${repo.name}](${repo.html_url})${description}${stars}`);
     }
     lines.push("");
-    lines.push(`</details>`);
+    lines.push("</details>");
     lines.push("");
   }
 
   return lines.join("\n").trim();
 }
 
+function formatActivity(event) {
+  const repository = event.repo?.name;
+  const payload = event.payload || {};
+  if (!repository) return null;
+
+  if (event.type === "PushEvent") {
+    const commit = payload.commits?.at(-1);
+    if (!commit?.sha) return null;
+    return `Pushed to [${repository}](https://github.com/${repository}/commit/${commit.sha})`;
+  }
+
+  if (event.type === "PullRequestEvent") {
+    const pullRequest = payload.pull_request;
+    if (
+      !pullRequest?.number ||
+      !["opened", "closed", "reopened"].includes(payload.action)
+    ) {
+      return null;
+    }
+    const action =
+      payload.action === "closed" && pullRequest.merged
+        ? "Merged"
+        : payload.action === "closed"
+          ? "Closed"
+          : payload.action === "reopened"
+            ? "Reopened"
+            : "Opened";
+    return `${action} [#${pullRequest.number} · ${repository}](https://github.com/${repository}/pull/${pullRequest.number})`;
+  }
+
+  if (event.type === "IssuesEvent") {
+    const issue = payload.issue;
+    if (
+      !issue ||
+      issue.pull_request ||
+      !["opened", "closed", "reopened"].includes(payload.action)
+    ) {
+      return null;
+    }
+    const action =
+      payload.action === "reopened"
+        ? "Reopened"
+        : payload.action === "closed"
+          ? "Closed"
+          : "Opened";
+    return `${action} issue [#${issue.number} · ${repository}](https://github.com/${repository}/issues/${issue.number})`;
+  }
+
+  if (event.type === "ReleaseEvent" && payload.release?.tag_name) {
+    return `Published a release in [${repository}](https://github.com/${repository}/releases/tag/${encodeURIComponent(payload.release.tag_name)})`;
+  }
+
+  return null;
+}
+
+async function getRecentActivity() {
+  const events = await ghFetch(
+    `https://api.github.com/users/${USERNAME}/events/public?per_page=100`
+  );
+  return events
+    .map((event) => {
+      const activity = formatActivity(event);
+      if (!activity) return null;
+      const date = new Date(event.created_at).toISOString().slice(0, 10);
+      return `- ${activity} · ${date}`;
+    })
+    .filter(Boolean)
+    .slice(0, 5)
+    .join("\n");
+}
+
 function replaceSection(content, marker, replacement) {
   const start = `<!--START_SECTION:${marker}-->`;
   const end = `<!--END_SECTION:${marker}-->`;
-  const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
-  return content.replace(pattern, `${start}\n${replacement}\n${end}`);
+  const startIndex = content.indexOf(start);
+  const endIndex = content.indexOf(end, startIndex + start.length);
+  if (startIndex === -1 || endIndex === -1) {
+    throw new Error(`Missing or misplaced README markers for "${marker}".`);
+  }
+  if (content.indexOf(start, startIndex + start.length) !== -1) {
+    throw new Error(`Duplicate README start marker for "${marker}".`);
+  }
+  if (content.indexOf(end, endIndex + end.length) !== -1) {
+    throw new Error(`Duplicate README end marker for "${marker}".`);
+  }
+
+  return (
+    content.slice(0, startIndex + start.length) +
+    "\n" +
+    replacement +
+    "\n" +
+    content.slice(endIndex)
+  );
 }
 
 async function main() {
+  if (!TOKEN) {
+    throw new Error(
+      "PROFILE_READ_TOKEN is required to include private repository totals."
+    );
+  }
+
   let readme = fs.readFileSync(README_PATH, "utf8");
-  const repos = await getAllRepos();
-
-  readme = replaceSection(readme, "all-repos", buildSection(repos));
-
+  const [repos, activity] = await Promise.all([
+    getAllRepos(),
+    getRecentActivity(),
+  ]);
+  readme = replaceSection(
+    readme,
+    "all-repos",
+    buildSection(repos) || "_No public repositories found._"
+  );
+  readme = replaceSection(
+    readme,
+    "activity",
+    activity || "_No recent public activity available._"
+  );
   const timestamp = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
   readme = replaceSection(readme, "last-updated", timestamp);
-
   fs.writeFileSync(README_PATH, readme);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { buildSection, formatActivity };

@@ -2,16 +2,18 @@ name: Update README
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "17 6 1 * *"
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-profile-readme
+  cancel-in-progress: false
+
 jobs:
-  update-repos-table:
+  update-profile:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,17 +23,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
-      - name: Update repositories table
+      - name: Refresh repository index and public activity
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
         run: node scripts/update-readme.js
-
-      - name: Update recent commit activity
-        uses: jamesgeorge007/github-activity-readme@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit changes
         run: |
