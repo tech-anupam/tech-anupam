@@ -22,13 +22,18 @@ async function getAllRepos() {
   let all = [];
   while (true) {
     const batch = await ghFetch(
-      `https://api.github.com/users/${USERNAME}/repos?per_page=100&page=${page}&type=owner&sort=pushed&direction=desc`
+      `https://api.github.com/user/repos?affiliation=owner&visibility=all&per_page=100&page=${page}&sort=pushed&direction=desc`
     );
     all = all.concat(batch);
     if (batch.length < 100) break;
     page++;
   }
-  return all.filter((repo) => !repo.fork && repo.name !== USERNAME);
+  return all.filter(
+    (repo) =>
+      repo.owner.login.toLowerCase() === USERNAME.toLowerCase() &&
+      !repo.fork &&
+      repo.name.toLowerCase() !== USERNAME.toLowerCase()
+  );
 }
 
 function groupByLanguage(repos) {
