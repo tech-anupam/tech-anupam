@@ -85,7 +85,7 @@ Open to freelance projects. If something here is useful, a star on its repositor
 
 ## Browse all public repositories
 
-Browse public projects by language. Private projects contribute only to aggregate totals; their names and descriptions are never shown. Private totals require a read-only `PROFILE_READ_TOKEN` Actions secret.
+Browse public projects by language. Private projects contribute only to aggregate totals; their names and descriptions are never shown.
 
 <details>
 <summary><strong>Browse by language</strong></summary>
