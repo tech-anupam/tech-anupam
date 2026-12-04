@@ -2,12 +2,8 @@
 const fs = require("fs");
 
 const USERNAME = "tech-anupam";
-const TOKEN = process.env.GITHUB_TOKEN;
+const TOKEN = process.env.PROFILE_READ_TOKEN;
 const README_PATH = "README.md";
-
-if (!TOKEN) {
-  throw new Error("GITHUB_TOKEN is required to update the profile README.");
-}
 
 const headers = {
   Authorization: `Bearer ${TOKEN}`,
@@ -36,22 +32,36 @@ async function getAllRepos() {
 }
 
 function groupByLanguage(repos) {
-  const groups = {};
+  const groups = new Map();
   for (const repo of repos) {
     const language = repo.language || "Other";
-    if (!groups[language]) groups[language] = [];
-    groups[language].push(repo);
+    if (!groups.has(language)) {
+      groups.set(language, { publicRepos: [], privateCount: 0 });
+    }
+    const group = groups.get(language);
+    if (repo.private) {
+      group.privateCount++;
+    } else {
+      group.publicRepos.push(repo);
+    }
   }
-  return Object.entries(groups)
-    .map(([language, languageRepos]) => [
+  return [...groups]
+    .map(([language, group]) => ({
       language,
-      languageRepos.sort(
+      publicRepos: group.publicRepos.sort(
         (a, b) =>
           b.stargazers_count - a.stargazers_count ||
           a.name.localeCompare(b.name)
       ),
-    ])
-    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+      privateCount: group.privateCount,
+    }))
+    .sort(
+      (a, b) =>
+        b.publicRepos.length +
+        b.privateCount -
+        (a.publicRepos.length + a.privateCount) ||
+        a.language.localeCompare(b.language)
+    );
 }
 
 function escapeHtml(value) {
@@ -73,16 +83,28 @@ function escapeMarkdown(value) {
 
 function buildSection(repos) {
   const grouped = groupByLanguage(repos);
-  const totalStars = repos.reduce((total, repo) => total + repo.stargazers_count, 0);
-  const lines = [`**${repos.length} repositories · ${totalStars} stars**`, ""];
+  const publicRepos = repos.filter((repo) => !repo.private);
+  const privateCount = repos.length - publicRepos.length;
+  const totalStars = publicRepos.reduce(
+    (total, repo) => total + repo.stargazers_count,
+    0
+  );
+  const lines = [
+    `**${publicRepos.length} public · ${privateCount} private · ${repos.length} total projects · ${totalStars} public stars**`,
+    "",
+  ];
 
-  for (const [language, repoList] of grouped) {
-    lines.push(`<details>`);
+  for (const { language, publicRepos: languageRepos, privateCount: privateInLanguage } of grouped) {
+    lines.push("<details>");
     lines.push(
-      `<summary><strong>${escapeHtml(language)}</strong> (${repoList.length})</summary>`
+      `<summary><strong>${escapeHtml(language)}</strong> (${languageRepos.length} public · ${privateInLanguage} private)</summary>`
     );
     lines.push("");
-    for (const repo of repoList) {
+    if (privateInLanguage > 0) {
+      lines.push("_Private repository names are not shown._");
+      lines.push("");
+    }
+    for (const repo of languageRepos) {
       const description = repo.description
         ? ` — ${escapeMarkdown(repo.description.replace(/\s+/g, " ").trim())}`
         : "";
@@ -111,7 +133,10 @@ function formatActivity(event) {
 
   if (event.type === "PullRequestEvent") {
     const pullRequest = payload.pull_request;
-    if (!pullRequest || !["opened", "closed", "reopened"].includes(payload.action)) {
+    if (
+      !pullRequest?.number ||
+      !["opened", "closed", "reopened"].includes(payload.action)
+    ) {
       return null;
     }
     const action =
@@ -122,7 +147,7 @@ function formatActivity(event) {
           : payload.action === "reopened"
             ? "Reopened"
             : "Opened";
-    return `${action} [#${pullRequest.number} · ${repository}](${pullRequest.html_url})`;
+    return `${action} [#${pullRequest.number} · ${repository}](https://github.com/${repository}/pull/${pullRequest.number})`;
   }
 
   if (event.type === "IssuesEvent") {
@@ -140,11 +165,11 @@ function formatActivity(event) {
         : payload.action === "closed"
           ? "Closed"
           : "Opened";
-    return `${action} issue [#${issue.number} · ${repository}](${issue.html_url})`;
+    return `${action} issue [#${issue.number} · ${repository}](https://github.com/${repository}/issues/${issue.number})`;
   }
 
-  if (event.type === "ReleaseEvent" && payload.release?.html_url) {
-    return `Published a release in [${repository}](${payload.release.html_url})`;
+  if (event.type === "ReleaseEvent" && payload.release?.tag_name) {
+    return `Published a release in [${repository}](https://github.com/${repository}/releases/tag/${encodeURIComponent(payload.release.tag_name)})`;
   }
 
   return null;
@@ -191,6 +216,12 @@ function replaceSection(content, marker, replacement) {
 }
 
 async function main() {
+  if (!TOKEN) {
+    throw new Error(
+      "PROFILE_READ_TOKEN is required to include private repository totals."
+    );
+  }
+
   let readme = fs.readFileSync(README_PATH, "utf8");
   const [repos, activity] = await Promise.all([
     getAllRepos(),
@@ -211,7 +242,11 @@ async function main() {
   fs.writeFileSync(README_PATH, readme);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { buildSection, formatActivity };

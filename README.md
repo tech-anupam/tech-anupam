@@ -30,25 +30,25 @@ Open to freelance projects. If something here is useful, a star on its repositor
 Pulled from GitHub's public events feed; private activity is not included.
 
 <!--START_SECTION:activity-->
-- Opened [#15 · tech-anupam/G1ax-Crystal-Optimizer](undefined) · 2026-12-04
-- Opened [#14 · tech-anupam/G1ax-Crystal-Optimizer](undefined) · 2026-12-04
-- Opened [#3 · tech-anupam/OpenShare](undefined) · 2026-11-23
-- Opened [#2 · tech-anupam/OpenShare](undefined) · 2026-11-23
-- Opened [#1 · tech-anupam/OpenShare](undefined) · 2026-11-23
+- Opened [#1 · tech-anupam/tech-anupam](https://github.com/tech-anupam/tech-anupam/pull/1) · 2026-12-04
+- Opened [#15 · tech-anupam/G1ax-Crystal-Optimizer](https://github.com/tech-anupam/G1ax-Crystal-Optimizer/pull/15) · 2026-12-04
+- Opened [#14 · tech-anupam/G1ax-Crystal-Optimizer](https://github.com/tech-anupam/G1ax-Crystal-Optimizer/pull/14) · 2026-12-04
+- Opened [#3 · tech-anupam/OpenShare](https://github.com/tech-anupam/OpenShare/pull/3) · 2026-11-23
+- Opened [#2 · tech-anupam/OpenShare](https://github.com/tech-anupam/OpenShare/pull/2) · 2026-11-23
 <!--END_SECTION:activity-->
 
 ## Open-source index
 
-Public, non-fork repositories grouped by primary language. Star counts and the list refresh monthly.
+Public projects are listed by name; private projects appear only in live totals by primary language. Private names and descriptions are never published. The monthly updater needs a read-only `PROFILE_READ_TOKEN` Actions secret with access to your repositories.
 
 <details>
 <summary><strong>Browse all public repositories</strong></summary>
 
 <!--START_SECTION:all-repos-->
-**55 repositories · 29 stars**
+**55 public repositories · private totals pending token setup · 29 public stars**
 
 <details>
-<summary><strong>Java</strong> (19)</summary>
+<summary><strong>Java</strong> (19 public; private count pending)</summary>
 
 - [BetterArenaResetter](https://github.com/tech-anupam/BetterArenaResetter) — Ultimate Arena Management Plugin · ★ 3
 - [G1axClientFabric](https://github.com/tech-anupam/G1axClientFabric) — A premium, fully-original Minecraft client for Fabric 1\.21\.11 modern desktop-style UI, buttery-smooth animations, powerful FPS-boosting modules, and a fully draggable HUD editor\. · ★ 3
@@ -73,7 +73,7 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>TypeScript</strong> (8)</summary>
+<summary><strong>TypeScript</strong> (8 public; private count pending)</summary>
 
 - [Portfolio](https://github.com/tech-anupam/Portfolio) — Personal developer portfolio and interactive showcase built for Anupam Jha · ★ 3
 - [NearbyInstaMAP](https://github.com/tech-anupam/NearbyInstaMAP) — Find Nearby Instagram accounts with this amazing tool \! · ★ 2
@@ -87,7 +87,7 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>Kotlin</strong> (7)</summary>
+<summary><strong>Kotlin</strong> (7 public; private count pending)</summary>
 
 - [BoardMyDelulu](https://github.com/tech-anupam/BoardMyDelulu) — BoardMyDelulu: The only soundboard app you need\. Instant viral Indian and global meme audio pads with zero bullshit and zero ads\. · ★ 2
 - [AndroTrackKit](https://github.com/tech-anupam/AndroTrackKit) — educational surveillance tool · ★ 1
@@ -100,7 +100,7 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>Other</strong> (7)</summary>
+<summary><strong>Other</strong> (7 public; private count pending)</summary>
 
 - [Community-Minecraft-Skripts](https://github.com/tech-anupam/Community-Minecraft-Skripts) · ★ 1
 - [DeExtension](https://github.com/tech-anupam/DeExtension) — View, analyze & download source code from any browser extension\. Chrome, Firefox, Edge all supported\.
@@ -113,7 +113,7 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>JavaScript</strong> (5)</summary>
+<summary><strong>JavaScript</strong> (5 public; private count pending)</summary>
 
 - [awesome-project-ideas](https://github.com/tech-anupam/awesome-project-ideas) — A large starting library of buildable ideas organised around real users, public information, operational gaps, and open-source opportunities\. Start with a category, investigate the problem, compare existing work, and make the first version useful\.
 - [JobVibe](https://github.com/tech-anupam/JobVibe)
@@ -124,7 +124,7 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>Python</strong> (4)</summary>
+<summary><strong>Python</strong> (4 public; private count pending)</summary>
 
 - [G1axBluetoothJammer](https://github.com/tech-anupam/G1axBluetoothJammer) — Auto-scan \+ auto-flood Bluetooth jammer for Termux \(Android\)\. Scans all nearby classic & BLE devices and simultaneously floods them using \`l2ping\` to disrupt their connections — for personal resort/property security\. · ★ 4
 - [hackfolio](https://github.com/tech-anupam/hackfolio) — A curated collection of creative project,startup & business ideas, not an AI sloped project idea\! · ★ 1
@@ -134,7 +134,7 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>CSS</strong> (2)</summary>
+<summary><strong>CSS</strong> (2 public; private count pending)</summary>
 
 - [AkaTriggered.github.io](https://github.com/tech-anupam/AkaTriggered.github.io)
 - [ScreamBTD-Theme](https://github.com/tech-anupam/ScreamBTD-Theme) — A clean, dark BetterDiscord theme with a horizontal bottom server bar, Ghostface / Scream aesthetics, and deep teal accents\. 100% standalone with zero dependencies\.
@@ -142,21 +142,21 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <details>
-<summary><strong>Batchfile</strong> (1)</summary>
+<summary><strong>Batchfile</strong> (1 public; private count pending)</summary>
 
 - [XboxGameBar-fix](https://github.com/tech-anupam/XboxGameBar-fix) — Configure, repair and troubleshoot Xbox Game Bar recording from one menu\!
 
 </details>
 
 <details>
-<summary><strong>HTML</strong> (1)</summary>
+<summary><strong>HTML</strong> (1 public; private count pending)</summary>
 
 - [public-text-editor](https://github.com/tech-anupam/public-text-editor) — LIVE DEMO
 
 </details>
 
 <details>
-<summary><strong>PowerShell</strong> (1)</summary>
+<summary><strong>PowerShell</strong> (1 public; private count pending)</summary>
 
 - [engineering-skills](https://github.com/tech-anupam/engineering-skills) — Agent skills built from my real development experience, turned into practical knowledge that AI agents can understand and use\.
 
@@ -166,5 +166,5 @@ Public, non-fork repositories grouped by primary language. Star counts and the l
 </details>
 
 <sub>Last refreshed: <!--START_SECTION:last-updated-->
-2026-12-04 16:30 UTC
+2026-12-04 16:32 UTC
 <!--END_SECTION:last-updated--></sub>
