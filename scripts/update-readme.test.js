@@ -1,10 +1,46 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
+  assertPrivateRepositoriesVisible,
   buildFeaturedSection,
   buildSection,
+  filterAccessibleRepos,
   formatActivity,
 } = require("./update-readme");
+
+test("repository index includes accessible forks and collaborators, but not the profile repository", () => {
+  const repos = filterAccessibleRepos([
+    {
+      full_name: "tech-anupam/tech-anupam",
+      private: false,
+    },
+    {
+      full_name: "someone-else/shared-project",
+      private: false,
+      fork: false,
+    },
+    {
+      full_name: "tech-anupam/project-fork",
+      private: false,
+      fork: true,
+    },
+  ]);
+
+  assert.deepEqual(
+    repos.map((repo) => repo.full_name),
+    ["someone-else/shared-project", "tech-anupam/project-fork"]
+  );
+});
+
+test("README generation fails rather than publishing a zero private count", () => {
+  assert.throws(
+    () => assertPrivateRepositoriesVisible([{ private: false }]),
+    /PROFILE_READ_TOKEN cannot see any private repositories/
+  );
+  assert.doesNotThrow(() =>
+    assertPrivateRepositoriesVisible([{ private: true }])
+  );
+});
 
 test("private repositories are counted by language without exposing details", () => {
   const section = buildSection([
@@ -63,6 +99,15 @@ test("featured work refreshes repository details, stars, and Modrinth downloads"
       {
         name: "G1axSpearOptimizer",
         private: false,
+        owner: { login: "someone-else" },
+        html_url: "https://github.com/someone-else/G1axSpearOptimizer",
+        description: "A different project",
+        stargazers_count: 100,
+      },
+      {
+        name: "G1axSpearOptimizer",
+        private: false,
+        owner: { login: "tech-anupam" },
         html_url: "https://github.com/tech-anupam/G1axSpearOptimizer",
         description: "Spear <combat> optimizer",
         stargazers_count: 4,

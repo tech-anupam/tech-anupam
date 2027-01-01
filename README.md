@@ -21,77 +21,73 @@
 <!--START_SECTION:featured-work-->
   <tr>
     <td width="44" align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axScan">G1axScan</a></strong><br><sub>Offline-first Android document and QR scanner with PDF and notes support.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/G1axScan">G1axScan</a></strong><br><sub>A clean, fast, offline-first Android scanner for documents, ID cards, books, QR codes, PDFs, notes, docs, and sheets.</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axDaily">G1ax Daily</a></strong><br><sub>Android app</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/G1axDaily">G1ax Daily</a></strong><br><sub>A calm, ultra-minimal Android productivity app with To-Dos, a daily Timetable &amp; Tracker, a Habit Streak Heatmap, and call-style reminders</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/crystal.svg" width="28" height="28" alt="Minecraft mod"></td>
-    <td><strong><a href="https://github.com/tech-anupam/G1ax-Crystal-Optimizer">G1ax Crystal Optimizer</a></strong><br><sub>Client-side Minecraft crystal PvP optimizer · <a href="https://modrinth.com/mod/g1axcrystaloptimizer">Modrinth</a></sub></td>
-    <td align="right"><a href="https://modrinth.com/mod/g1axcrystaloptimizer"><img src="https://img.shields.io/modrinth/dt/Xqnzyc08?label=downloads&logo=modrinth&logoColor=white&color=1bd96a&style=flat-square" alt="Modrinth downloads"></a></td>
+    <td><strong><a href="https://github.com/tech-anupam/G1ax-Crystal-Optimizer">G1ax-Crystal-Optimizer</a></strong><br><sub>G1axCrystalOptimizer optimizes end crystal placement and breaking with efficient client-side processing, reducing perceived delay and delivering a faster, smoother Crystal PvP experience. · <a href="https://modrinth.com/mod/g1axcrystaloptimizer">Modrinth</a> · ★ 3</sub></td>
+    <td align="right"><a href="https://modrinth.com/mod/g1axcrystaloptimizer"><img src="https://img.shields.io/modrinth/dt/g1axcrystaloptimizer?label=downloads&logo=modrinth&logoColor=white&color=1bd96a&style=flat-square" alt="Modrinth downloads"></a></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/crystal.svg" width="28" height="28" alt="Minecraft mod"></td>
-    <td><strong><a href="https://github.com/tech-anupam/G1axSpearOptimizer">G1axSpearOptimizer</a></strong><br><sub>Client-side spear combat optimizer · <a href="https://modrinth.com/mod/g1axspearoptimizer">Modrinth</a></sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/G1axSpearOptimizer">G1axSpearOptimizer</a></strong><br><sub>A lightweight client-side Minecraft mod designed to make spear combat feel more responsive with visual charge feedback, damage previews, and smoother combat presentation. · <a href="https://modrinth.com/mod/g1axspearoptimizer">Modrinth</a></sub></td>
     <td align="right"><a href="https://modrinth.com/mod/g1axspearoptimizer"><img src="https://img.shields.io/modrinth/dt/g1axspearoptimizer?label=downloads&logo=modrinth&logoColor=white&color=1bd96a&style=flat-square" alt="Modrinth downloads"></a></td>
   </tr>
   <tr>
-    <td width="44" align="center"><img src="./assets/icons/lock.svg" width="28" height="28" alt="Privacy-focused project"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/OpenShare">OpenShare</a></strong><br><sub>Anonymous file and text sharing, encrypted in your browser before upload.</sub></td>
+    <td align="center"><img src="./assets/icons/lock.svg" width="28" height="28" alt="Privacy-focused project"></td>
+    <td><strong><a href="https://github.com/tech-anupam/OpenShare">OpenShare</a></strong><br><sub>OpenShare is a zero-account, anonymous file and paste sharing platform. Everything is encrypted client-side before leaving your browser. No sign-ups, no cookies, no tracking. Share a file or markdown paste, get a link, done. · ★ 1</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/LowYourTone">LowYourTone</a></strong><br><sub>Offline Android voice triggers for custom device actions and automations.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/LowYourTone">LowYourTone</a></strong><br><sub>LowYourTone is an open-source, 100% offline, privacy-first Android application that triggers custom device actions and automations using on-device voice wake words. · ★ 1</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/OyeSuno">OyeSuno</a></strong><br><sub>An Android audio recording studio with a sound library and waveform editor.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/OyeSuno">OyeSuno</a></strong><br><sub>OyeSuno is an all-in-one smart audio recording studio, sound library, and waveform editor built for Android.</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/BoardMyDelulu">BoardMyDelulu</a></strong><br><sub>A pocket soundboard for Indian and global meme sounds, with no ads.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/BoardMyDelulu">BoardMyDelulu</a></strong><br><sub>BoardMyDelulu: The only soundboard app you need. Instant viral Indian and global meme audio pads with zero bullshit and zero ads. · ★ 2</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/desktop.svg" width="28" height="28" alt="Desktop app"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/BoardMyDelulu-PC">BoardMyDelulu for PC</a></strong><br><sub>Desktop soundboard with global hotkeys, favorites, and shuffle.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/BoardMyDelulu-PC">BoardMyDelulu for PC</a></strong><br><sub>The only meme soundboard software you need on PC. Instant viral Indian &amp; global meme pads, custom global hotkeys, favorites deck shuffle, and zero ads.</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/desktop.svg" width="28" height="28" alt="Minecraft client"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axClientFabric">G1ax Client</a></strong><br><sub>A feature-rich Fabric Minecraft client with an integrated HUD and performance tools.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/G1axClientFabric">G1ax Client</a></strong><br><sub>A premium, fully-original Minecraft client for Fabric 1.21.11 modern desktop-style UI, buttery-smooth animations, powerful FPS-boosting modules, and a fully draggable HUD editor. · ★ 4</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/browser.svg" width="28" height="28" alt="Browser extension"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/DeExtension">DeExtension</a></strong><br><sub>Inspect, view, and download the source code of Chrome, Firefox, and Edge extensions.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/DeExtension">DeExtension</a></strong><br><sub>View, analyze &amp; download source code from any browser extension. Chrome, Firefox, Edge all supported.</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/browser.svg" width="28" height="28" alt="Browser extension"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/MariaReminds-ext">MariaReminds</a></strong><br><sub>A friendly browser companion that reminds you to hydrate.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/icons/browser.svg" width="28" height="28" alt="Browser extension"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/DoraCakeSniper-ext">DoraCakeSniper</a></strong><br><sub>A browser extension for sniping offers on Eldorado.gg.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/MariaReminds-ext">MariaReminds</a></strong><br><sub>Maria will remind you for water/hydration beautifully in your browser as a companion</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/globe.svg" width="28" height="28" alt="Website"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/Portfolio">Portfolio</a></strong><br><sub>My personal portfolio and interactive project showcase.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/icons/globe.svg" width="28" height="28" alt="Business website"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/OutBackMovers.com">OutBack Movers</a></strong><br><sub>A website built for an Australian removalist business.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/icons/globe.svg" width="28" height="28" alt="Business website"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/BhartiMakeovers.shop">Bharti Makeovers</a></strong><br><sub>A website built for a local makeup artist and makeover business.</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/icons/compass.svg" width="28" height="28" alt="OSINT project"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/LittleZoner">LittleZoner</a></strong><br><sub>An interactive OSINT board with pre-installed tools for digital investigations.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/Portfolio">Portfolio</a></strong><br><sub>Personal developer portfolio and interactive showcase built for Anupam Jha · ★ 3</sub></td>
+    <td colspan="2"></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/code.svg" width="28" height="28" alt="Developer tools"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/engineering-skills">Engineering Skills</a></strong><br><sub>Practical engineering skills from real development experience, packaged for AI coding agents.</sub></td>
+    <td><strong><a href="https://github.com/tech-anupam/engineering-skills">Engineering Skills</a></strong><br><sub>Agent skills built from my real development experience, turned into practical knowledge that AI agents can understand and use.</sub></td>
+    <td colspan="2"></td>
   </tr>
 <!--END_SECTION:featured-work-->
 </table>
@@ -100,16 +96,36 @@ Open to freelance projects. If something here is useful, a star on its repositor
 
 ## Browse all public repositories
 
-Browse public projects by language. Private projects contribute only to aggregate totals; their names and descriptions are never shown.
+Browse public repositories available to this account by language. Forks are included. Private repositories contribute only to aggregate totals; their names and descriptions are never shown.
 
 <details>
 <summary><strong>Browse by language</strong></summary>
 
 <!--START_SECTION:all-repos-->
-**61 public · 0 private · 61 total projects · 36 public stars**
+**65 public · 49 private · 114 total projects · 36 public stars**
 
 <details>
-<summary><strong>Java</strong> (20 public · 0 private)</summary>
+<summary><strong>Other</strong> (10 public · 19 private)</summary>
+
+_Private repository names are not shown._
+
+- [Community-Minecraft-Skripts](https://github.com/tech-anupam/Community-Minecraft-Skripts) · ★ 1
+- [awesome-github-profile-readme](https://github.com/tech-anupam/awesome-github-profile-readme) — 😎 A curated list of awesome GitHub Profile which updates in real time
+- [crunchynugget](https://github.com/tech-anupam/crunchynugget)
+- [discordraiderbytriggered](https://github.com/tech-anupam/discordraiderbytriggered) — Discord Ultra Raider Customizable Message And Commands\!
+- [G1axBlockimator](https://github.com/tech-anupam/G1axBlockimator)
+- [list-of-all-discord-repo](https://github.com/tech-anupam/list-of-all-discord-repo) — List of all source code containing discord bot,bot,discord-bot tag
+- [media-inference-worker](https://github.com/tech-anupam/media-inference-worker) — Small client for media model inference
+- [MemeGen](https://github.com/tech-anupam/MemeGen) — Meme Generator Web App that combines Canva-like editing features with Giphy integration and an advanced features\.
+- [tech.anupam](https://github.com/tech-anupam/tech.anupam)
+- [website-client-finder-skill](https://github.com/tech-anupam/website-client-finder-skill) — Find businesses that need a new website \(or a rebuild of the one they have\), and get a ready-to-send outreach list automatically\.
+
+</details>
+
+<details>
+<summary><strong>Java</strong> (20 public · 3 private)</summary>
+
+_Private repository names are not shown._
 
 - [G1axClientFabric](https://github.com/tech-anupam/G1axClientFabric) — A premium, fully-original Minecraft client for Fabric 1\.21\.11 modern desktop-style UI, buttery-smooth animations, powerful FPS-boosting modules, and a fully draggable HUD editor\. · ★ 4
 - [BetterArenaResetter](https://github.com/tech-anupam/BetterArenaResetter) — Ultimate Arena Management Plugin · ★ 3
@@ -135,7 +151,9 @@ Browse public projects by language. Private projects contribute only to aggregat
 </details>
 
 <details>
-<summary><strong>TypeScript</strong> (10 public · 0 private)</summary>
+<summary><strong>TypeScript</strong> (10 public · 10 private)</summary>
+
+_Private repository names are not shown._
 
 - [Portfolio](https://github.com/tech-anupam/Portfolio) — Personal developer portfolio and interactive showcase built for Anupam Jha · ★ 3
 - [NearbyInstaMAP](https://github.com/tech-anupam/NearbyInstaMAP) — Find Nearby Instagram accounts with this amazing tool \! · ★ 2
@@ -151,36 +169,9 @@ Browse public projects by language. Private projects contribute only to aggregat
 </details>
 
 <details>
-<summary><strong>Kotlin</strong> (9 public · 0 private)</summary>
+<summary><strong>JavaScript</strong> (5 public · 14 private)</summary>
 
-- [BoardMyDelulu](https://github.com/tech-anupam/BoardMyDelulu) — BoardMyDelulu: The only soundboard app you need\. Instant viral Indian and global meme audio pads with zero bullshit and zero ads\. · ★ 2
-- [Googlify](https://github.com/tech-anupam/Googlify) — Generate unlimited unique Gmail addresses from one account no sign-ups, no new inboxes\. Works for AI tools, free trials, and anything else\. · ★ 2
-- [AndroTrackKit](https://github.com/tech-anupam/AndroTrackKit) — educational surveillance tool · ★ 1
-- [LowYourTone](https://github.com/tech-anupam/LowYourTone) — LowYourTone is an open-source, 100% offline, privacy-first Android application that triggers custom device actions and automations using on-device voice wake words\. · ★ 1
-- [QuickQR](https://github.com/tech-anupam/QuickQR) — Most QR generators produce plain, rigid, black-and-white pixel grids\. QuickQR transforms QR code creation into a Canva-style creative design studio built natively for Android\. It gives you total creative control over the visual appearance, shapes, colors, badges, and layout of your QR codes while ensuring they remain 100% functional and scannable\. · ★ 1
-- [BoardMyDelulu-PC](https://github.com/tech-anupam/BoardMyDelulu-PC) — The only meme soundboard software you need on PC\. Instant viral Indian & global meme pads, custom global hotkeys, favorites deck shuffle, and zero ads\.
-- [DumpIT](https://github.com/tech-anupam/DumpIT) — Drop messy notes, voice recordings, or Hinglish reminders in one place\. Auto-sorts into folders, alarms, and research\.
-- [G1axScan](https://github.com/tech-anupam/G1axScan) — A clean, fast, offline-first Android scanner for documents, ID cards, books, QR codes, PDFs, notes, docs, and sheets\.
-- [OyeSuno](https://github.com/tech-anupam/OyeSuno) — OyeSuno is an all-in-one smart audio recording studio, sound library, and waveform editor built for Android\.
-
-</details>
-
-<details>
-<summary><strong>Other</strong> (8 public · 0 private)</summary>
-
-- [Community-Minecraft-Skripts](https://github.com/tech-anupam/Community-Minecraft-Skripts) · ★ 1
-- [discordraiderbytriggered](https://github.com/tech-anupam/discordraiderbytriggered) — Discord Ultra Raider Customizable Message And Commands\!
-- [G1axBlockimator](https://github.com/tech-anupam/G1axBlockimator)
-- [G1axDaily](https://github.com/tech-anupam/G1axDaily)
-- [list-of-all-discord-repo](https://github.com/tech-anupam/list-of-all-discord-repo) — List of all source code containing discord bot,bot,discord-bot tag
-- [MemeGen](https://github.com/tech-anupam/MemeGen) — Meme Generator Web App that combines Canva-like editing features with Giphy integration and an advanced features\.
-- [tech.anupam](https://github.com/tech-anupam/tech.anupam)
-- [website-client-finder-skill](https://github.com/tech-anupam/website-client-finder-skill) — Find businesses that need a new website \(or a rebuild of the one they have\), and get a ready-to-send outreach list automatically\.
-
-</details>
-
-<details>
-<summary><strong>JavaScript</strong> (5 public · 0 private)</summary>
+_Private repository names are not shown._
 
 - [awesome-project-ideas](https://github.com/tech-anupam/awesome-project-ideas) — A large starting library of buildable ideas organised around real users, public information, operational gaps, and open-source opportunities\. Start with a category, investigate the problem, compare existing work, and make the first version useful\.
 - [JobVibe](https://github.com/tech-anupam/JobVibe)
@@ -191,12 +182,37 @@ Browse public projects by language. Private projects contribute only to aggregat
 </details>
 
 <details>
+<summary><strong>Kotlin</strong> (10 public · 0 private)</summary>
+
+- [BoardMyDelulu](https://github.com/tech-anupam/BoardMyDelulu) — BoardMyDelulu: The only soundboard app you need\. Instant viral Indian and global meme audio pads with zero bullshit and zero ads\. · ★ 2
+- [Googlify](https://github.com/tech-anupam/Googlify) — Generate unlimited unique Gmail addresses from one account no sign-ups, no new inboxes\. Works for AI tools, free trials, and anything else\. · ★ 2
+- [AndroTrackKit](https://github.com/tech-anupam/AndroTrackKit) — educational surveillance tool · ★ 1
+- [LowYourTone](https://github.com/tech-anupam/LowYourTone) — LowYourTone is an open-source, 100% offline, privacy-first Android application that triggers custom device actions and automations using on-device voice wake words\. · ★ 1
+- [QuickQR](https://github.com/tech-anupam/QuickQR) — Most QR generators produce plain, rigid, black-and-white pixel grids\. QuickQR transforms QR code creation into a Canva-style creative design studio built natively for Android\. It gives you total creative control over the visual appearance, shapes, colors, badges, and layout of your QR codes while ensuring they remain 100% functional and scannable\. · ★ 1
+- [BoardMyDelulu-PC](https://github.com/tech-anupam/BoardMyDelulu-PC) — The only meme soundboard software you need on PC\. Instant viral Indian & global meme pads, custom global hotkeys, favorites deck shuffle, and zero ads\.
+- [DumpIT](https://github.com/tech-anupam/DumpIT) — Drop messy notes, voice recordings, or Hinglish reminders in one place\. Auto-sorts into folders, alarms, and research\.
+- [G1axDaily](https://github.com/tech-anupam/G1axDaily) — A calm, ultra-minimal Android productivity app with To-Dos, a daily Timetable & Tracker, a Habit Streak Heatmap, and call-style reminders
+- [G1axScan](https://github.com/tech-anupam/G1axScan) — A clean, fast, offline-first Android scanner for documents, ID cards, books, QR codes, PDFs, notes, docs, and sheets\.
+- [OyeSuno](https://github.com/tech-anupam/OyeSuno) — OyeSuno is an all-in-one smart audio recording studio, sound library, and waveform editor built for Android\.
+
+</details>
+
+<details>
 <summary><strong>Python</strong> (4 public · 0 private)</summary>
 
 - [G1axBluetoothJammer](https://github.com/tech-anupam/G1axBluetoothJammer) — Auto-scan \+ auto-flood Bluetooth jammer for Termux \(Android\)\. Scans all nearby classic & BLE devices and simultaneously floods them using \`l2ping\` to disrupt their connections — for personal resort/property security\. · ★ 6
 - [awesome-agentic-ecosystem](https://github.com/tech-anupam/awesome-agentic-ecosystem) — A curated, auto-updating collection of the most useful AI Agents, MCP Servers, Agent Skills, AI Plugins, and Frameworks\. · ★ 1
 - [hackfolio](https://github.com/tech-anupam/hackfolio) — A curated collection of creative project,startup & business ideas, not an AI sloped project idea\! · ★ 1
 - [Anupam-OSINT](https://github.com/tech-anupam/Anupam-OSINT) — One framework\. Many traces\. Deep OSINT\.
+
+</details>
+
+<details>
+<summary><strong>HTML</strong> (1 public · 2 private)</summary>
+
+_Private repository names are not shown._
+
+- [public-text-editor](https://github.com/tech-anupam/public-text-editor) — LIVE DEMO
 
 </details>
 
@@ -216,9 +232,10 @@ Browse public projects by language. Private projects contribute only to aggregat
 </details>
 
 <details>
-<summary><strong>HTML</strong> (1 public · 0 private)</summary>
+<summary><strong>C</strong> (0 public · 1 private)</summary>
 
-- [public-text-editor](https://github.com/tech-anupam/public-text-editor) — LIVE DEMO
+_Private repository names are not shown._
+
 
 </details>
 
@@ -226,6 +243,13 @@ Browse public projects by language. Private projects contribute only to aggregat
 <summary><strong>PowerShell</strong> (1 public · 0 private)</summary>
 
 - [engineering-skills](https://github.com/tech-anupam/engineering-skills) — Agent skills built from my real development experience, turned into practical knowledge that AI agents can understand and use\.
+
+</details>
+
+<details>
+<summary><strong>Shell</strong> (1 public · 0 private)</summary>
+
+- [SMS](https://github.com/tech-anupam/SMS)
 
 </details>
 <!--END_SECTION:all-repos-->
@@ -237,13 +261,13 @@ Browse public projects by language. Private projects contribute only to aggregat
 Recent updates from GitHub's public events feed.
 
 <!--START_SECTION:activity-->
+- Opened [#3 · tech-anupam/tech-anupam](https://github.com/tech-anupam/tech-anupam/pull/3) · 2027-01-01
+- Published a release in [tech-anupam/G1axDaily](https://github.com/tech-anupam/G1axDaily/releases/tag/v1.0.1) · 2027-01-01
+- Published a release in [tech-anupam/G1axDaily](https://github.com/tech-anupam/G1axDaily/releases/tag/v1.0.0) · 2027-01-01
 - Published a release in [tech-anupam/G1axScan](https://github.com/tech-anupam/G1axScan/releases/tag/v1.1.1) · 2027-01-01
 - Published a release in [tech-anupam/G1axScan](https://github.com/tech-anupam/G1axScan/releases/tag/v1.1.0) · 2027-01-01
-- Published a release in [tech-anupam/G1axScan](https://github.com/tech-anupam/G1axScan/releases/tag/v1.0.0) · 2026-12-31
-- Published a release in [tech-anupam/G1axBeams](https://github.com/tech-anupam/G1axBeams/releases/tag/v1.1.0) · 2026-12-21
-- Published a release in [tech-anupam/BoardMyDelulu](https://github.com/tech-anupam/BoardMyDelulu/releases/tag/v2.0) · 2026-12-08
 <!--END_SECTION:activity-->
 
 <sub>Last refreshed: <!--START_SECTION:last-updated-->
-2027-01-01 14:57 UTC
+2027-01-01 16:22 UTC
 <!--END_SECTION:last-updated--></sub>
