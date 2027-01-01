@@ -1,6 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildSection, formatActivity } = require("./update-readme");
+const {
+  buildFeaturedSection,
+  buildSection,
+  formatActivity,
+} = require("./update-readme");
 
 test("private repositories are counted by language without exposing details", () => {
   const section = buildSection([
@@ -51,4 +55,31 @@ test("pull request activity links use the event repository and PR number", () =>
     activity,
     "Opened [#12 · tech-anupam/sample](https://github.com/tech-anupam/sample/pull/12)"
   );
+});
+
+test("featured work refreshes repository details, stars, and Modrinth downloads", () => {
+  const section = buildFeaturedSection(
+    [
+      {
+        name: "G1axSpearOptimizer",
+        private: false,
+        html_url: "https://github.com/tech-anupam/G1axSpearOptimizer",
+        description: "Spear <combat> optimizer",
+        stargazers_count: 4,
+      },
+    ],
+    [
+      {
+        repo: "G1axSpearOptimizer",
+        icon: "crystal.svg",
+        alt: "Minecraft mod",
+        modrinth: "g1axspearoptimizer",
+      },
+    ]
+  );
+
+  assert.match(section, /Spear &lt;combat&gt; optimizer/);
+  assert.match(section, /★ 4/);
+  assert.match(section, /modrinth\.com\/mod\/g1axspearoptimizer/);
+  assert.match(section, /img\.shields\.io\/modrinth\/dt\/g1axspearoptimizer/);
 });
