@@ -2,7 +2,7 @@ name: Update README
 
 on:
   schedule:
-    - cron: "17 6 1 * *"
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Refresh repository index and public activity
+      - name: Refresh featured work, repository index, and public activity
         env:
           PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
         run: node scripts/update-readme.js

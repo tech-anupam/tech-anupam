@@ -8,20 +8,34 @@
 </p>
 
 <p align="center">
-  <a href="https://anupambuilds.store">Website</a>
+  <a href="https://anupambuilds.store"><img src="./assets/icons/globe.svg" width="18" height="18" alt=""> Website</a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/tech-anupam">GitHub</a>
+  <a href="https://github.com/tech-anupam"><img src="./assets/icons/github.svg" width="18" height="18" alt=""> GitHub</a>
   &nbsp;·&nbsp;
-  <a href="https://instagram.com/tech.anupam">Instagram</a>
+  <a href="https://instagram.com/tech.anupam"><img src="./assets/icons/instagram.svg" width="18" height="18" alt=""> Instagram</a>
 </p>
 
 ## Selected work
 
 <table>
+<!--START_SECTION:featured-work-->
   <tr>
-    <td width="44" align="center"><img src="./assets/icons/crystal.svg" width="28" height="28" alt="Minecraft project"></td>
+    <td width="44" align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
+    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axScan">G1axScan</a></strong><br><sub>Offline-first Android document and QR scanner with PDF and notes support.</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./assets/icons/phone.svg" width="28" height="28" alt="Android app"></td>
+    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axDaily">G1ax Daily</a></strong><br><sub>Android app</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./assets/icons/crystal.svg" width="28" height="28" alt="Minecraft mod"></td>
     <td><strong><a href="https://github.com/tech-anupam/G1ax-Crystal-Optimizer">G1ax Crystal Optimizer</a></strong><br><sub>Client-side Minecraft crystal PvP optimizer · <a href="https://modrinth.com/mod/g1axcrystaloptimizer">Modrinth</a></sub></td>
     <td align="right"><a href="https://modrinth.com/mod/g1axcrystaloptimizer"><img src="https://img.shields.io/modrinth/dt/Xqnzyc08?label=downloads&logo=modrinth&logoColor=white&color=1bd96a&style=flat-square" alt="Modrinth downloads"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="./assets/icons/crystal.svg" width="28" height="28" alt="Minecraft mod"></td>
+    <td><strong><a href="https://github.com/tech-anupam/G1axSpearOptimizer">G1axSpearOptimizer</a></strong><br><sub>Client-side spear combat optimizer · <a href="https://modrinth.com/mod/g1axspearoptimizer">Modrinth</a></sub></td>
+    <td align="right"><a href="https://modrinth.com/mod/g1axspearoptimizer"><img src="https://img.shields.io/modrinth/dt/g1axspearoptimizer?label=downloads&logo=modrinth&logoColor=white&color=1bd96a&style=flat-square" alt="Modrinth downloads"></a></td>
   </tr>
   <tr>
     <td width="44" align="center"><img src="./assets/icons/lock.svg" width="28" height="28" alt="Privacy-focused project"></td>
@@ -45,7 +59,7 @@
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/desktop.svg" width="28" height="28" alt="Minecraft client"></td>
-    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axClientFabric">G1ax Client</a></strong><br><sub>A feature-rich Fabric Minecraft client with an integrated HUD and performance tools, in the spirit of clients like Feather.</sub></td>
+    <td colspan="2"><strong><a href="https://github.com/tech-anupam/G1axClientFabric">G1ax Client</a></strong><br><sub>A feature-rich Fabric Minecraft client with an integrated HUD and performance tools.</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="./assets/icons/browser.svg" width="28" height="28" alt="Browser extension"></td>
@@ -79,6 +93,7 @@
     <td align="center"><img src="./assets/icons/code.svg" width="28" height="28" alt="Developer tools"></td>
     <td colspan="2"><strong><a href="https://github.com/tech-anupam/engineering-skills">Engineering Skills</a></strong><br><sub>Practical engineering skills from real development experience, packaged for AI coding agents.</sub></td>
   </tr>
+<!--END_SECTION:featured-work-->
 </table>
 
 Open to freelance projects. If something here is useful, a star on its repository is always appreciated.

@@ -5,6 +5,78 @@ const USERNAME = "tech-anupam";
 const TOKEN = process.env.PROFILE_READ_TOKEN;
 const README_PATH = "README.md";
 
+const FEATURED_PROJECTS = [
+  { repo: "G1axScan", icon: "phone.svg", alt: "Android app" },
+  {
+    repo: "G1axDaily",
+    title: "G1ax Daily",
+    icon: "phone.svg",
+    alt: "Android app",
+    fallbackDescription: "Android app",
+  },
+  {
+    repo: "G1ax-Crystal-Optimizer",
+    icon: "crystal.svg",
+    alt: "Minecraft mod",
+    modrinth: "g1axcrystaloptimizer",
+  },
+  {
+    repo: "G1axSpearOptimizer",
+    icon: "crystal.svg",
+    alt: "Minecraft mod",
+    modrinth: "g1axspearoptimizer",
+  },
+  { repo: "OpenShare", icon: "lock.svg", alt: "Privacy-focused project" },
+  { repo: "LowYourTone", icon: "phone.svg", alt: "Android app" },
+  { repo: "OyeSuno", icon: "phone.svg", alt: "Android app" },
+  { repo: "BoardMyDelulu", icon: "phone.svg", alt: "Android app" },
+  {
+    repo: "BoardMyDelulu-PC",
+    title: "BoardMyDelulu for PC",
+    icon: "desktop.svg",
+    alt: "Desktop app",
+  },
+  {
+    repo: "G1axClientFabric",
+    title: "G1ax Client",
+    icon: "desktop.svg",
+    alt: "Minecraft client",
+  },
+  { repo: "DeExtension", icon: "browser.svg", alt: "Browser extension" },
+  {
+    repo: "MariaReminds-ext",
+    title: "MariaReminds",
+    icon: "browser.svg",
+    alt: "Browser extension",
+  },
+  {
+    repo: "DoraCakeSniper-ext",
+    title: "DoraCakeSniper",
+    icon: "browser.svg",
+    alt: "Browser extension",
+  },
+  { repo: "Portfolio", icon: "globe.svg", alt: "Website" },
+  {
+    repo: "OutBackMovers.com",
+    title: "OutBack Movers",
+    icon: "globe.svg",
+    alt: "Business website",
+  },
+  {
+    repo: "BhartiMakeovers.shop",
+    title: "Bharti Makeovers",
+    icon: "globe.svg",
+    alt: "Business website",
+  },
+  { repo: "LittleZoner", icon: "compass.svg", alt: "OSINT project" },
+  {
+    repo: "engineering-skills",
+    title: "Engineering Skills",
+    icon: "code.svg",
+    alt: "Developer tools",
+  },
+];
+
 const headers = {
   Authorization: `Bearer ${TOKEN}`,
   Accept: "application/vnd.github+json",
@@ -125,6 +197,51 @@ function buildSection(repos) {
   return lines.join("\n").trim();
 }
 
+function buildFeaturedSection(repos, projects = FEATURED_PROJECTS) {
+  const reposByName = new Map(
+    repos.map((repo) => [repo.name.toLowerCase(), repo])
+  );
+  return projects
+    .map((project) => {
+      const repo = reposByName.get(project.repo.toLowerCase());
+      if (!repo || repo.private) {
+        throw new Error(`Featured public repository "${project.repo}" was not found.`);
+      }
+
+      const title = project.title || repo.name;
+      const description =
+        repo.description?.replace(/\s+/g, " ").trim() ||
+        project.fallbackDescription;
+      const stars =
+        repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : "";
+      const modrinthUrl = project.modrinth
+        ? `https://modrinth.com/mod/${project.modrinth}`
+        : "";
+      const details = [
+        description ? escapeHtml(description) : "",
+        project.modrinth
+          ? `<a href="${modrinthUrl}">Modrinth</a>`
+          : "",
+      ].filter(Boolean);
+      const projectCell =
+        `<td><strong><a href="${repo.html_url}">${escapeHtml(title)}</a></strong>` +
+        `<br><sub>${details.join(" · ")}${escapeHtml(stars)}</sub></td>`;
+      const downloadCell = project.modrinth
+        ? `<td align="right"><a href="${modrinthUrl}"><img src="https://img.shields.io/modrinth/dt/${encodeURIComponent(project.modrinth)}?label=downloads&logo=modrinth&logoColor=white&color=1bd96a&style=flat-square" alt="Modrinth downloads"></a></td>`
+        : '<td colspan="2"></td>';
+
+      return [
+        "  <tr>",
+        `    <td${project === projects[0] ? ' width="44"' : ""} align="center">` +
+          `<img src="./assets/icons/${project.icon}" width="28" height="28" alt="${escapeHtml(project.alt)}"></td>`,
+        `    ${projectCell}`,
+        `    ${downloadCell}`,
+        "  </tr>",
+      ].join("\n");
+    })
+    .join("\n");
+}
+
 function formatActivity(event) {
   const repository = event.repo?.name;
   const payload = event.payload || {};
@@ -234,6 +351,11 @@ async function main() {
   ]);
   readme = replaceSection(
     readme,
+    "featured-work",
+    buildFeaturedSection(repos)
+  );
+  readme = replaceSection(
+    readme,
     "all-repos",
     buildSection(repos) || "_No public repositories found._"
   );
@@ -254,4 +376,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildSection, formatActivity };
+module.exports = { buildFeaturedSection, buildSection, formatActivity };
