@@ -12,7 +12,6 @@ const FEATURED_PROJECTS = [
     title: "G1ax Daily",
     icon: "phone.svg",
     alt: "Android app",
-    fallbackDescription: "Android app",
   },
   {
     repo: "G1ax-Crystal-Optimizer",
@@ -49,26 +48,7 @@ const FEATURED_PROJECTS = [
     icon: "browser.svg",
     alt: "Browser extension",
   },
-  {
-    repo: "DoraCakeSniper-ext",
-    title: "DoraCakeSniper",
-    icon: "browser.svg",
-    alt: "Browser extension",
-  },
   { repo: "Portfolio", icon: "globe.svg", alt: "Website" },
-  {
-    repo: "OutBackMovers.com",
-    title: "OutBack Movers",
-    icon: "globe.svg",
-    alt: "Business website",
-  },
-  {
-    repo: "BhartiMakeovers.shop",
-    title: "Bharti Makeovers",
-    icon: "globe.svg",
-    alt: "Business website",
-  },
-  { repo: "LittleZoner", icon: "compass.svg", alt: "OSINT project" },
   {
     repo: "engineering-skills",
     title: "Engineering Skills",
@@ -94,18 +74,28 @@ async function getAllRepos() {
   let all = [];
   while (true) {
     const batch = await ghFetch(
-      `https://api.github.com/user/repos?affiliation=owner&visibility=all&per_page=100&page=${page}&sort=pushed&direction=desc`
+      `https://api.github.com/user/repos?affiliation=owner,collaborator,organization_member&visibility=all&per_page=100&page=${page}&sort=pushed&direction=desc`
     );
     all = all.concat(batch);
     if (batch.length < 100) break;
     page++;
   }
-  return all.filter(
-    (repo) =>
-      repo.owner.login.toLowerCase() === USERNAME.toLowerCase() &&
-      !repo.fork &&
-      repo.name.toLowerCase() !== USERNAME.toLowerCase()
+  return filterAccessibleRepos(all);
+}
+
+function filterAccessibleRepos(repos) {
+  const profileRepository = `${USERNAME}/${USERNAME}`.toLowerCase();
+  return repos.filter(
+    (repo) => repo.full_name?.toLowerCase() !== profileRepository
   );
+}
+
+function assertPrivateRepositoriesVisible(repos) {
+  if (!repos.some((repo) => repo.private)) {
+    throw new Error(
+      "PROFILE_READ_TOKEN cannot see any private repositories. Grant it read access to private repositories, then rerun the workflow."
+    );
+  }
 }
 
 function groupByLanguage(repos) {
@@ -199,7 +189,13 @@ function buildSection(repos) {
 
 function buildFeaturedSection(repos, projects = FEATURED_PROJECTS) {
   const reposByName = new Map(
-    repos.map((repo) => [repo.name.toLowerCase(), repo])
+    repos
+      .filter(
+        (repo) =>
+          !repo.owner ||
+          repo.owner.login.toLowerCase() === USERNAME.toLowerCase()
+      )
+      .map((repo) => [repo.name.toLowerCase(), repo])
   );
   return projects
     .map((project) => {
@@ -209,9 +205,7 @@ function buildFeaturedSection(repos, projects = FEATURED_PROJECTS) {
       }
 
       const title = project.title || repo.name;
-      const description =
-        repo.description?.replace(/\s+/g, " ").trim() ||
-        project.fallbackDescription;
+      const description = repo.description?.replace(/\s+/g, " ").trim();
       const stars =
         repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : "";
       const modrinthUrl = project.modrinth
@@ -349,6 +343,7 @@ async function main() {
     getAllRepos(),
     getRecentActivity(),
   ]);
+  assertPrivateRepositoriesVisible(repos);
   readme = replaceSection(
     readme,
     "featured-work",
@@ -376,4 +371,10 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildFeaturedSection, buildSection, formatActivity };
+module.exports = {
+  assertPrivateRepositoriesVisible,
+  buildFeaturedSection,
+  buildSection,
+  filterAccessibleRepos,
+  formatActivity,
+};
